@@ -239,7 +239,7 @@ body main .info h1 {
     margin: 0;
     padding: 0;
     border: 0;
-    background: none;
+    background: transparent;
     opacity: 1;
     color: #111;
     font-family: Arial, Helvetica, sans-serif;
@@ -478,4 +478,122 @@ body footer .socialmedia img {
         width: 120px;
         height: 120px;
     }
+}
+
+/*HOME PAGE */
+
+.VON {
+    align-self: center;
+    /*margin: auto;*/
+    padding: 8px;
+    border: none;
+
+}
+
+.VON h1 {
+    text-align: left;
+}
+
+.home {
+    background-image: url("../images/rafting-one.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.freedom {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.thrill {
+    position: relative;
+    justify-content: center;
+    background-color: hsl(27, 100%, 79%);
+    display: flex;
+    padding: 20px;
+
+}
+
+.thrill img {
+
+    border-radius: 12px;
+    margin-left: 6rem;
+}
+
+.thrill-card {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.thrill-card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.funny {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: slategrey;
+    border: none;
+    border-radius: 10px;
+    margin-top: 50px;
+    margin-left: 10px;
+    padding: 5px;
+    max-width: 32.5vh;
+    max-height: 22.6vh;
+    color: white;
+
+}
+
+.funny button {
+    padding: 9px;
+    border: hsl(240, 70%, 80%), none;
+    border-radius: 5px;
+}
+
+body:has(main.home) > header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+body:has(main.home) > header nav {
+    width: 100%;
+    justify-content: space-around;
+}
+
+body:has(main.home) .VON {
+    padding-top: 120px;
+    text-align: center;
+}
+
+body:has(main.home) .VON h1 {
+    position: static;
+    top: auto;
+    width: auto;
+    text-align: center;
+}
+
+.home button {
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+}
+
+/*TRIPS PAGE*/
+.big {
+    background-image: url("wwr/images/rafting18_600.jpg");
 }
