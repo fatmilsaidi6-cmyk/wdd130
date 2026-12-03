@@ -429,6 +429,16 @@ body footer .socialmedia img {
     height: 32px;
 }
 
+.review {
+    max-width: 650px;
+    margin: ;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-left: 5px solid var(--primary-color);
+    text-align: left;
+    /* Choose a corner radius and text alignment */
+}
+
 @media (max-width: 700px) {
     body header {
         min-height: 100px;
@@ -612,6 +622,17 @@ body:has(.trip-card) header nav {
 body:has(.trip-card) main {
     max-width: 840px;
     margin: 0 auto;
+}
+
+body:has(.trip-card) main > h1 {
+    position: static;
+    width: auto;
+    margin: 16px;
+    padding: 8px;
+    text-align: center;
+    opacity: 1;
+    background: transparent;
+    color: var(--primary-color);
 }
 
 .trip-card {
