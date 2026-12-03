@@ -431,12 +431,11 @@ body footer .socialmedia img {
 
 .review {
     max-width: 650px;
-    margin: ;
+    margin: 16px auto;
     padding: 20px;
     background-color: var(--secondary-color);
     border-left: 5px solid var(--primary-color);
     text-align: left;
-    /* Choose a corner radius and text alignment */
 }
 
 @media (max-width: 700px) {
@@ -493,28 +492,62 @@ body footer .socialmedia img {
 /*HOME PAGE */
 
 .VON {
-    align-self: center;
-    /*margin: auto;*/
-    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: clamp(440px, 75vh, 720px);
+    margin: 0;
+    padding: 140px 24px 48px;
     border: none;
-
-}
-
-.VON h1 {
-    text-align: left;
-}
-
-.home {
-    background-image: url("../images/rafting-one.jpg");
-    background-repeat: no-repeat;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url("../images/optimized/rafting-one.webp");
+    background-position: center;
     background-size: cover;
 }
 
+.VON h1 {
+    text-align: center;
+}
+
+.home {
+    background: none;
+}
+
+body:has(main.home) > main.home {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.home > .freedom,
+.home > .thrill,
+.home > section:not(.VON) {
+    width: calc(100% - 32px);
+    max-width: 840px;
+    margin-inline: auto;
+}
+
+.home > .freedom {
+    max-width: 640px;
+}
+
 .freedom {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+}
+
+.freedom figure {
+    min-width: 0;
+}
+
+.freedom figure > img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .thrill {
@@ -527,19 +560,18 @@ body footer .socialmedia img {
 }
 
 .thrill img {
-
     border-radius: 12px;
-    margin-left: 6rem;
 }
 
 .thrill-card {
     position: relative;
-    display: inline-block;
+    width: 100%;
     max-width: 100%;
 }
 
 .thrill-card img {
     display: block;
+    width: 100%;
     max-width: 100%;
     height: auto;
     border-radius: 12px;
@@ -551,21 +583,18 @@ body footer .socialmedia img {
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    background-color: slategrey;
+    background-color: var(--accent1-color);
     border: none;
     border-radius: 10px;
-    margin-top: 50px;
-    margin-left: 10px;
-    padding: 5px;
-    max-width: 32.5vh;
-    max-height: 22.6vh;
+    width: min(32rem, 82%);
+    max-width: calc(100% - 24px);
+    padding: 12px;
     color: white;
-
 }
 
 .funny button {
     padding: 9px;
-    border: hsl(240, 70%, 80%), none;
+    border: none;
     border-radius: 5px;
 }
 
@@ -586,7 +615,6 @@ body:has(main.home) > header nav {
 }
 
 body:has(main.home) .VON {
-    padding-top: 120px;
     text-align: center;
 }
 
@@ -601,6 +629,13 @@ body:has(main.home) .VON h1 {
     padding: 9px;
     border: none;
     border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .home > .freedom {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
 }
 
 /*TRIPS PAGE*/
@@ -731,4 +766,29 @@ body:has(.trip-card) main > h1 {
 .trip-table thead {
     background-color: var(--primary-color);
     color: var(--accent2-color);
+}
+
+.trip-cta {
+    text-align: center;
+}
+
+.trip-cta a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 12px 20px;
+    border-radius: 5px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.trip-cta a:hover,
+.trip-cta a:focus-visible {
+    background-color: var(--accent1-color);
+}
+
+.trip-cta a:focus-visible {
+    outline: 3px solid var(--accent2-color);
+    outline-offset: 3px;
 }
